@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amigo Secreto 🎁</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#fff4f4; display:flex; justify-content:center; padding:20px; }
+    form { background:#fff; padding:24px; border-radius:12px; max-width:420px; width:100%; box-shadow:0 2px 10px #0002; }
+    h1 { text-align:center; color:#c0392b; }
+    label { display:block; margin-top:12px; font-weight:bold; }
+    input, select, textarea { width:100%; padding:8px; margin-top:4px; box-sizing:border-box; }
+    button { margin-top:20px; width:100%; padding:12px; background:#c0392b; color:#fff; border:0; border-radius:8px; font-size:16px; cursor:pointer; }
+    #msg { text-align:center; margin-top:12px; }
+  </style>
+</head>
+<body>
+  <form id="form">
+    <h1>🎅 Amigo Secreto</h1>
+
+    <label>Nome</label>
+    <input name="nome" required>
+
+    <label>Tamanho de camiseta</label>
+    <select name="camiseta">
+      <option>PP</option><option>P</option><option>M</option>
+      <option>G</option><option>GG</option><option>XG</option>
+    </select>
+
+    <label>Número do calçado</label>
+    <input name="calcado" type="number" min="30" max="50">
+
+    <label>Tamanho de calça</label>
+    <input name="calca">
+
+    <label>Cor favorita</label>
+    <input name="cor">
+
+    <label>Gostos / hobbies</label>
+    <textarea name="gostos" rows="3"></textarea>
+
+    <label>O que NÃO quer ganhar</label>
+    <textarea name="evitar" rows="2"></textarea>
+
+    <label>Link de sugestão (opcional)</label>
+    <input name="link" type="url">
+
+    <button type="submit">Enviar</button>
+    <div id="msg"></div>
+  </form>
+
+  <script>
+    const URL_SCRIPT = "COLE_AQUI_A_URL_DO_APPS_SCRIPT";
+
+    document.getElementById("form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("msg");
+      msg.textContent = "Enviando...";
+      try {
+        await fetch(URL_SCRIPT, {
+          method: "POST",
+          mode: "no-cors",
+          body: new URLSearchParams(new FormData(e.target))
+        });
+        msg.textContent = "✅ Enviado! Obrigado!";
+        e.target.reset();
+      } catch (err) {
+        msg.textContent = "❌ Erro ao enviar. Tente novamente.";
+      }
+    });
+  </script>
+</body>
+</html>
